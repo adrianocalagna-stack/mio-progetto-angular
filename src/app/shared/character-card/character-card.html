@@ -1,0 +1,23 @@
+<div
+  class="character-card"
+  [ngClass]="'rarity-' + character.rarity"
+  (click)="clickable && onClick()"
+  [routerLink]="clickable ? ['/characters', character.id] : null"
+>
+  <div class="image-wrapper">
+    <img [src]="imageSrc" [alt]="character.name" />
+    <input type="file" accept="image/*" id="upload-{{character.id}}" (change)="onFileChange($event)" style="display:none" />
+    <label for="upload-{{character.id}}" class="upload-btn" title="Carica immagine">📁</label>
+    <span class="rarity-badge">★{{ character.rarity }}</span>
+  </div>
+
+  <div class="info">
+    <h3>{{ character.name }}</h3>
+    <span class="element-pill" [ngClass]="character.element.toLowerCase()">
+      {{ character.element }}
+    </span>
+    <p class="description">
+      {{ character.description }}
+    </p>
+  </div>
+</div>

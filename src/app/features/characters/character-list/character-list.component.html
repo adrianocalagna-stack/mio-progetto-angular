@@ -1,0 +1,46 @@
+<div class="list-container">
+  <header>
+    <h1>Personaggi Genshin Impact</h1>
+    <p class="subtitle">
+      Seleziona un personaggio per vedere le build consigliate (armi, artefatti e statistiche).
+    </p>
+  </header>
+
+  <section class="filters" [formGroup]="filters">
+    <input
+      type="text"
+      placeholder="Cerca per nome o descrizione..."
+      formControlName="search"
+    />
+
+    <select formControlName="element">
+      <option value="all">Tutti gli elementi</option>
+      <option value="Pyro">Pyro</option>
+      <option value="Hydro">Hydro</option>
+      <option value="Electro">Electro</option>
+      <option value="Cryo">Cryo</option>
+      <option value="Geo">Geo</option>
+      <option value="Anemo">Anemo</option>
+      <option value="Dendro">Dendro</option>
+    </select>
+
+    <select formControlName="rarity">
+      <option value="all">Tutte le rarità</option>
+      <option value="5">5★</option>
+      <option value="4">4★</option>
+    </select>
+  </section>
+
+  <section class="grid" *ngIf="filteredCharacters.length; else emptyState">
+    <app-character-card
+      *ngFor="let c of filteredCharacters"
+      [character]="c"
+    ></app-character-card>
+  </section>
+
+  <ng-template #emptyState>
+    <p class="empty">
+      Nessun personaggio trovato con i filtri selezionati.
+    </p>
+  </ng-template>
+</div>
